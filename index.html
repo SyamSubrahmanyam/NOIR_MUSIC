@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="NOIR MUSIC — a premium dark music streaming experience. Visual demonstration built with pure HTML and CSS." />
+    <title>NOIR MUSIC — Feel Every Frequency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+  </head>
+  <body>
+    <!-- LOADING SCREEN -->
+    <div class="loader" aria-hidden="true">
+      <div style="display:grid;place-items:center;">
+        <div class="loader__vinyl"></div>
+        <p class="loader__label">Noir Music</p>
+      </div>
+    </div>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" />
+
+    <div class="shell">
+      <!-- ============ SIDEBAR ============ -->
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a href="#top" class="logo" aria-label="NOIR MUSIC home">
+          <span class="logo__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </span>
+          <span class="logo__name">NOIR<span>MUSIC</span></span>
+        </a>
+
+        <nav class="nav__group" aria-label="Primary">
+          <a class="nav__link nav__link--active" href="#top" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            Home
+          </a>
+          <a class="nav__link" href="#discovery">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Discover
+          </a>
+          <a class="nav__link" href="#genres">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Explore
+          </a>
+          <a class="nav__link" href="#library">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            My Library
+          </a>
+          <a class="nav__link" href="#favourites">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Favourites
+          </a>
+          <a class="nav__link" href="#recent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Recently Played
+          </a>
+          <a class="nav__link" href="#footer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Settings
+          </a>
+        </nav>
+
+        <nav class="nav__group" aria-label="Content shortcuts">
+          <p class="nav__heading">Collections</p>
+          <a class="nav__link" href="#playlists">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            Playlists
+          </a>
+          <a class="nav__link" href="#lyrics">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Lyrics
+          </a>
+        </nav>
+
+        <div class="premium">
+          <span class="premium__badge">GO PREMIUM</span>
+          <h3 class="premium__title">Unlock lossless audio</h3>
+          <p class="premium__text">Hi-fi sound, offline listening and zero interruptions. Upgrade your nights.</p>
+          <a href="#footer" class="premium__btn">Try 30 days free</a>
+        </div>
+      </aside>
+
+      <!-- ============ MAIN ============ -->
+      <div class="main" id="top">
+        <!-- TOP NAVIGATION -->
+        <header class="topnav">
+          <label for="nav-toggle" class="nav-toggle-label" role="button" tabindex="0" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </label>
+
+          <div class="topnav__search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <label for="site-search" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Search</label>
+            <input id="site-search" type="search" placeholder="Search music, artists and albums…" name="q" />
+          </div>
+
+          <div class="topnav__actions">
+            <button class="icon-btn" type="button" aria-label="Notifications (3 unread)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="icon-btn__dot" aria-hidden="true"></span>
+            </button>
+            <a href="#footer" class="profile" aria-label="Your profile — Alex Rivera, Premium member">
+              <img src="https://images.pexels.com/photos/8132727/pexels-photo-8132727.jpeg?auto=compress&cs=tinysrgb&h=120&w=120" alt="Profile picture of Alex Rivera" />
+              <span>
+                <span class="profile__name">Alex Rivera</span><br />
+                <span class="profile__plan">Premium Member</span>
+              </span>
+            </a>
+          </div>
+        </header>
+
+        <main class="content">
+          <!-- ============ HERO ============ -->
+          <section class="hero" aria-label="Featured song">
+            <img class="hero__bg" src="https://images.pexels.com/photos/6679202/pexels-photo-6679202.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="" aria-hidden="true" />
+            <div class="hero__scrim" aria-hidden="true"></div>
+            <div class="hero__inner">
+              <img class="hero__art" src="https://images.pexels.com/photos/29716218/pexels-photo-29716218.png?auto=compress&cs=tinysrgb&h=650&w=940" alt="Album artwork for Midnight City by M83 — a glowing blue light sculpture on a black background" />
+              <div class="hero__meta">
+                <span class="hero__eyebrow">Featured Release</span>
+                <h1 class="hero__title">Midnight City</h1>
+                <p class="hero__artist">by <b>M83</b> · Hurry Up, We're Dreaming</p>
+                <p class="hero__desc">
+                  An anthemic odyssey of neon-drenched synths and late-night reverie.
+                  From the opening drum pulse to its iconic saxophone outro, this is the
+                  sound of a city that never sleeps — remastered in immersive audio.
+                </p>
+                <div class="hero__actions">
+                  <a href="#player" class="btn btn--primary">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    Listen Now
+                  </a>
+                  <a href="#discovery" class="btn btn--ghost">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    Explore Album
+                  </a>
+                  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ PLAYLIST + QUEUE ============ -->
+          <div class="duo">
+            <section class="playlist" id="playlist" aria-label="Tonight's playlist">
+              <div class="section__head">
+                <h2 class="section__title">Tonight&rsquo;s <span>Playlist</span></h2>
+                <a href="#library" class="section__link">View all →</a>
+              </div>
+
+              <div class="playlist__row playlist__row--head" aria-hidden="true">
+                <span>#</span><span></span><span>Song</span><span class="hide-mobile">Album</span><span></span><span style="text-align:right;">Time</span>
+              </div>
+
+              <ul>
+                <li class="playlist__row playlist__row--playing">
+                  <span class="playlist__num"><span class="eq-mini" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+                  <img class="playlist__thumb" src="https://images.pexels.com/photos/29716218/pexels-photo-29716218.png?auto=compress&cs=tinysrgb&h=120&w=120" alt="Midnight City album artwork" />
+                  <span class="playlist__song">
+                    <span class="playlist__name">Midnight City</span>
+                    <span class="playlist__artist" style="display:block;">M83</span>
+                  </span>
+                  <span class="playlist__album hide-mobile">Hurry Up, We're Dreaming</span>
+                  <button class="fav fav--on" type="button" aria-label="Remove Midnight City from favourites">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <span class="playlist__dur">4:03</span>
+                </li>
+
+                <li class="playlist__row">
+                  <span class="playlist__num">2</span>
+                  <img class="playlist__thumb" src="https://images.pexels.com/photos/40216578/pexels-photo-40216578.jpeg?auto=compress&cs=tinysrgb&h=120&w=120" alt="Blinding Lights album artwork — abstract red-tinged texture" />
+                  <span class="playlist__song">
+                    <span class="playlist__name">Blinding Lights</span>
+                    <span class="playlist__artist" style="display:block;">The Weeknd</span>
+                  </span>
+                  <span class="playlist__album hide-mobile">After Hours</span>
+                  <button class="fav fav--on" type="button" aria-label="Remove Blinding Lights from favourites">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <span class="playlist__dur">3:20</span>
+                </li>
+
+                <li class="playlist__row">
+                  <span class="playlist__num">3</span>
+                  <img class="playlist__thumb" src="https://images.pexels.com/photos/8108654/pexels-photo-8108654.jpeg?auto=compress&cs=tinysrgb&h=120&w=120" alt="Starboy album artwork — illuminated neon lights on a dark wall" />
+                  <span class="playlist__song">
+                    <span class="playlist__name">Starboy</span>
+                    <span class="playlist__artist" style="display:block;">The Weeknd</span>
+                  </span>
+                  <span class="playlist__album hide-mobile">Starboy</span>
+                  <button class="fav" type="button" aria-label="Add Starboy to favourites">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <span class="playlist__dur">3:50</span>
+                </li>
+
+                <li class="playlist__row">
+                  <span class="playlist__num">4</span>
+                  <img class="playlist__thumb" src="https://images.pexels.com/photos/29506609/pexels-photo-29506609.jpeg?auto=compress&cs=tinysrgb&h=120&w=120" alt="After Dark album artwork — abstract neon light on a dark backdrop" />
+                  <span class="playlist__song">
+                    <span class="playlist__name">After Dark</span>
+                    <span class="playlist__artist" style="display:block;">Mr.Kitty</span>
+                  </span>
+                  <span class="playlist__album hide-mobile">Time</span>
+                  <button class="fav fav--on" type="button" aria-label="Remove After Dark from favourites">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <span class="playlist__dur">4:34</span>
+                </li>
+
+                <li class="playlist__row">
+                  <span class="playlist__num">5</span>
+                  <img class="playlist__thumb" src="https://images.pexels.com/photos/582490/pexels-photo-582490.jpeg?auto=compress&cs=tinysrgb&h=120&w=120" alt="Night Changes album artwork — light beams illuminating particles in the dark" />
+                  <span class="playlist__song">
+                    <span class="playlist__name">Night Changes</span>
+                    <span class="playlist__artist" style="display:block;">One Direction</span>
+                  </span>
+                  <span class="playlist__album hide-mobile">Four</span>
+                  <button class="fav" type="button" aria-label="Add Night Changes to favourites">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <span class="playlist__dur">3:45</span>
+                </li>
+
+                <li class="playlist__row">
+                  <span class="playlist__num">6</span>
+                  <img class="playlist__thumb" src="https://images.pexels.com/photos/15680091/pexels-photo-15680091.jpeg?auto=compress&cs=tinysrgb&h=120&w=120" alt="Sweater Weather album artwork — close-up of neon blue light in the dark" />
+                  <span class="playlist__song">
+                    <span class="playlist__name">Sweater Weather</span>
+                    <span class="playlist__artist" style="display:block;">The Neighbourhood</span>
+                  </span>
+                  <span class="playlist__album hide-mobile">I Love You.</span>
+                  <button class="fav" type="button" aria-label="Add Sweater Weather to favourites">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <span class="playlist__dur">3:59</span>
+                </li>
+              </ul>
+            </section>
+
+            <!-- UP NEXT QUEUE -->
+            <aside class="queue" id="queue" aria-label="Up next queue">
+              <div class="section__head">
+                <h2 class="section__title">Up <span>Next</span></h2>
+                <a href="#queue" class="section__link">Queue →</a>
+              </div>
+
+              <div class="queue__now">
+                <img src="https://images.pexels.com/photos/29716218/pexels-photo-29716218.png?auto=compress&cs=tinysrgb&h=160&w=160" alt="Currently playing: Midnight City album artwork" />
+                <div>
+                  <p class="queue__sub">Now playing</p>
+                  <h3 class="queue__now-name">Midnight City</h3>
+                  <p class="queue__now-artist">M83</p>
+                  <span class="eq-mini" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                </div>
+              </div>
+
+              <p class="queue__sub">Next in queue</p>
+              <ul>
+                <li class="queue__item">
+                  <img src="https://images.pexels.com/photos/40216578/pexels-photo-40216578.jpeg?auto=compress&cs=tinysrgb&h=120&w=120" alt="Blinding Lights album artwork" />
+                  <div>
+                    <h4 class="queue__name">Blinding Lights</h4>
+                    <p class="queue__artist">The Weeknd</p>
+                  </div>
+                  <span class="queue__time">3:20</span>
+                </li>
+                <li class="queue__item">
+                  <img src="https://images.pexels.com/photos/8108654/pexels-photo-8108654.jpeg?auto=compress&cs=tinysrgb&h=120&w=120" alt="Starboy album artwork" />
+                  <div>
+                    <h4 class="queue__name">Starboy</h4>
+                    <p class="queue__artist">The Weeknd</p>
+                  </div>
+                  <span class="queue__time">3:50</span>
+                </li>
+                <li class="queue__item">
+                  <img src="https://images.pexels.com/photos/29506609/pexels-photo-29506609.jpeg?auto=compress&cs=tinysrgb&h=120&w=120" alt="After Dark album artwork" />
+                  <div>
+                    <h4 class="queue__name">After Dark</h4>
+                    <p class="queue__artist">Mr.Kitty</p>
+                  </div>
+                  <span class="queue__time">4:34</span>
+                </li>
+                <li class="queue__item">
+                  <img src="https://images.pexels.com/photos/582490/pexels-photo-582490.jpeg?auto=compress&cs=tinysrgb&h=120&w=120" alt="Night Changes album artwork" />
+                  <div>
+                    <h4 class="queue__name">Night Changes</h4>
+                    <p class="queue__artist">One Direction</p>
+                  </div>
+                  <span class="queue__time">3:45</span>
+                </li>
+                <li class="queue__item">
+                  <img src="https://images.pexels.com/photos/15680091/pexels-photo-15680091.jpeg?auto=compress&cs=tinysrgb&h=120&w=120" alt="Sweater Weather album artwork" />
+                  <div>
+                    <h4 class="queue__name">Sweater Weather</h4>
+                    <p class="queue__artist">The Neighbourhood</p>
+                  </div>
+                  <span class="queue__time">3:59</span>
+                </li>
+              </ul>
+            </aside>
+          </div>
+
+          <!-- ============ DISCOVERY GRID ============ -->
+          <section id="discovery" aria-label="Music discovery">
+            <div class="section__head">
+              <h2 class="section__title">Trending <span>Now</span></h2>
+              <a href="#discovery" class="section__link">Show all →</a>
+            </div>
+            <div class="card-grid">
+              <article class="card">
+                <div class="card__art-wrap">
+                  <span class="card__rank">#1</span>
+                  <img class="card__art" src="https://images.pexels.com/photos/29716218/pexels-photo-29716218.png?auto=compress&cs=tinysrgb&h=480&w=480" alt="Midnight City by M83 album cover" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">Midnight City</h3>
+                <p class="card__sub">M83 · 28.4M plays</p>
+              </article>
+              <article class="card">
+                <div class="card__art-wrap">
+                  <span class="card__rank">#2</span>
+                  <img class="card__art" src="https://images.pexels.com/photos/40216578/pexels-photo-40216578.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="Blinding Lights by The Weeknd album cover" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">Blinding Lights</h3>
+                <p class="card__sub">The Weeknd · 31.2M plays</p>
+              </article>
+              <article class="card">
+                <div class="card__art-wrap">
+                  <span class="card__rank">#3</span>
+                  <img class="card__art" src="https://images.pexels.com/photos/8108654/pexels-photo-8108654.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="Starboy by The Weeknd album cover" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">Starboy</h3>
+                <p class="card__sub">The Weeknd · 26.8M plays</p>
+              </article>
+              <article class="card">
+                <div class="card__art-wrap">
+                  <span class="card__rank">#4</span>
+                  <img class="card__art" src="https://images.pexels.com/photos/29506609/pexels-photo-29506609.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="After Dark by Mr.Kitty album cover" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">After Dark</h3>
+                <p class="card__sub">Mr.Kitty · 19.5M plays</p>
+              </article>
+              <article class="card">
+                <div class="card__art-wrap">
+                  <span class="card__rank">#5</span>
+                  <img class="card__art" src="https://images.pexels.com/photos/15680091/pexels-photo-15680091.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="Sweater Weather by The Neighbourhood album cover" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">Sweater Weather</h3>
+                <p class="card__sub">The Neighbourhood · 24.1M plays</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- ============ RECENTLY PLAYED ============ -->
+          <section id="recent" aria-label="Recently played">
+            <div class="section__head">
+              <h2 class="section__title">Recently <span>Played</span></h2>
+              <a href="#recent" class="section__link">History →</a>
+            </div>
+            <div class="card-grid">
+              <article class="card">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/15310085/pexels-photo-15310085.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="Neon Echoes album cover — swirling colored lights" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">Neon Echoes</h3>
+                <p class="card__sub">Lumen Field</p>
+              </article>
+              <article class="card">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/15166530/pexels-photo-15166530.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="Monochrome album cover — geometric black and white neon patterns" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">Monochrome</h3>
+                <p class="card__sub">Grey Harbour</p>
+              </article>
+              <article class="card">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/14806282/pexels-photo-14806282.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="Velocity album cover — neon light streaks in motion blur" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">Velocity</h3>
+                <p class="card__sub">Arcade Motel</p>
+              </article>
+              <article class="card">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/40292560/pexels-photo-40292560.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="Futurescape album cover — vivid neon lines with a futuristic touch" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">Futurescape</h3>
+                <p class="card__sub">Solaria</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- ============ POPULAR ALBUMS + ARTISTS ============ -->
+          <section id="library" aria-label="Popular albums">
+            <div class="section__head">
+              <h2 class="section__title">Popular <span>Albums</span></h2>
+              <a href="#library" class="section__link">Browse albums →</a>
+            </div>
+            <div class="card-grid">
+              <article class="card">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/921290/pexels-photo-921290.png?auto=compress&cs=tinysrgb&h=480&w=480" alt="Hurry Up, We're Dreaming by M83 album cover" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">Hurry Up, We're Dreaming</h3>
+                <p class="card__sub">M83 · 2011 · 18 tracks</p>
+              </article>
+              <article class="card">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/40688208/pexels-photo-40688208.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="After Hours by The Weeknd album cover" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">After Hours</h3>
+                <p class="card__sub">The Weeknd · 2020 · 14 tracks</p>
+              </article>
+              <article class="card">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/948076/pexels-photo-948076.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="I Love You by The Neighbourhood album cover" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">I Love You.</h3>
+                <p class="card__sub">The Neighbourhood · 2013 · 11 tracks</p>
+              </article>
+              <article class="card">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/41560308/pexels-photo-41560308.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="Time by Mr.Kitty album cover" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">Time</h3>
+                <p class="card__sub">Mr.Kitty · 2014 · 12 tracks</p>
+              </article>
+              <article class="card">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/582490/pexels-photo-582490.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="Four by One Direction album cover" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">Four</h3>
+                <p class="card__sub">One Direction · 2014 · 12 tracks</p>
+              </article>
+            </div>
+          </section>
+
+          <section id="artists" aria-label="Recommended artists">
+            <div class="section__head">
+              <h2 class="section__title">Recommended <span>Artists</span></h2>
+              <a href="#artists" class="section__link">See all →</a>
+            </div>
+            <div class="card-grid">
+              <article class="card card--artist">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/7611743/pexels-photo-7611743.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="Portrait of M83 — moody figure with a vintage microphone" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">M83</h3>
+                <p class="card__sub">4.2M followers</p>
+              </article>
+              <article class="card card--artist">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/14060074/pexels-photo-14060074.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="Black and white portrait of The Weeknd with headphones" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">The Weeknd</h3>
+                <p class="card__sub">18.7M followers</p>
+              </article>
+              <article class="card card--artist">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/35616629/pexels-photo-35616629.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="Silhouette of Mr.Kitty singing into a microphone under dramatic lighting" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">Mr.Kitty</h3>
+                <p class="card__sub">1.9M followers</p>
+              </article>
+              <article class="card card--artist">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/17029180/pexels-photo-17029180.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="Portrait of a musician with a hat holding an acoustic guitar" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">The Neighbourhood</h3>
+                <p class="card__sub">6.3M followers</p>
+              </article>
+              <article class="card card--artist">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/12664423/pexels-photo-12664423.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="Dramatic portrait of a bassist holding a bass guitar" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">One Direction</h3>
+                <p class="card__sub">9.8M followers</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- ============ NEW RELEASES ============ -->
+          <section id="releases" aria-label="New releases">
+            <div class="section__head">
+              <h2 class="section__title">New <span>Releases</span></h2>
+              <a href="#releases" class="section__link">Fresh drops →</a>
+            </div>
+            <div class="card-grid">
+              <article class="card">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/29716218/pexels-photo-29716218.png?auto=compress&cs=tinysrgb&h=480&w=480" alt="Afterglow album cover — blue light sculpture" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">Afterglow</h3>
+                <p class="card__sub">Nova Rain · <span class="badge-new">NEW</span></p>
+              </article>
+              <article class="card">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/13230484/pexels-photo-13230484.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="Live at Dawn album cover — night concert scene" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">Live at Dawn</h3>
+                <p class="card__sub">The Vantage · <span class="badge-new">NEW</span></p>
+              </article>
+              <article class="card">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/167605/pexels-photo-167605.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="Encore album cover — band on stage with lighting effects" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">Encore</h3>
+                <p class="card__sub">Silver Static · <span class="badge-new">NEW</span></p>
+              </article>
+              <article class="card">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/10433481/pexels-photo-10433481.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="Analog Hearts album cover — headphones on a synthesizer" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">Analog Hearts</h3>
+                <p class="card__sub">Wave Theory · <span class="badge-new">NEW</span></p>
+              </article>
+            </div>
+          </section>
+
+          <!-- ============ MOODS & GENRES ============ -->
+          <section id="genres" aria-label="Music moods and genres">
+            <div class="section__head">
+              <h2 class="section__title">Moods &amp; <span>Genres</span></h2>
+              <a href="#genres" class="section__link">Explore all →</a>
+            </div>
+            <div class="mood-grid">
+              <a href="#genres" class="mood mood--violet">
+                <img src="https://images.pexels.com/photos/29506609/pexels-photo-29506609.jpeg?auto=compress&cs=tinysrgb&h=400&w=640" alt="" aria-hidden="true" />
+                <span class="mood__scrim" aria-hidden="true"></span>
+                <span>
+                  <span class="mood__label">Synthwave</span>
+                  <span class="mood__count">128 playlists</span>
+                </span>
+              </a>
+              <a href="#genres" class="mood mood--cyan">
+                <img src="https://images.pexels.com/photos/40292560/pexels-photo-40292560.jpeg?auto=compress&cs=tinysrgb&h=400&w=640" alt="" aria-hidden="true" />
+                <span class="mood__scrim" aria-hidden="true"></span>
+                <span>
+                  <span class="mood__label">Electronic</span>
+                  <span class="mood__count">214 playlists</span>
+                </span>
+              </a>
+              <a href="#genres" class="mood mood--violet">
+                <img src="https://images.pexels.com/photos/13230484/pexels-photo-13230484.jpeg?auto=compress&cs=tinysrgb&h=400&w=640" alt="" aria-hidden="true" />
+                <span class="mood__scrim" aria-hidden="true"></span>
+                <span>
+                  <span class="mood__label">Indie Pop</span>
+                  <span class="mood__count">167 playlists</span>
+                </span>
+              </a>
+              <a href="#genres" class="mood mood--cyan">
+                <img src="https://images.pexels.com/photos/15166530/pexels-photo-15166530.jpeg?auto=compress&cs=tinysrgb&h=400&w=640" alt="" aria-hidden="true" />
+                <span class="mood__scrim" aria-hidden="true"></span>
+                <span>
+                  <span class="mood__label">Late Night</span>
+                  <span class="mood__count">96 playlists</span>
+                </span>
+              </a>
+              <a href="#genres" class="mood mood--violet">
+                <img src="https://images.pexels.com/photos/20993079/pexels-photo-20993079.jpeg?auto=compress&cs=tinysrgb&h=400&w=640" alt="" aria-hidden="true" />
+                <span class="mood__scrim" aria-hidden="true"></span>
+                <span>
+                  <span class="mood__label">Focus Flow</span>
+                  <span class="mood__count">83 playlists</span>
+                </span>
+              </a>
+              <a href="#genres" class="mood mood--cyan">
+                <img src="https://images.pexels.com/photos/1179581/pexels-photo-1179581.jpeg?auto=compress&cs=tinysrgb&h=400&w=640" alt="" aria-hidden="true" />
+                <span class="mood__scrim" aria-hidden="true"></span>
+                <span>
+                  <span class="mood__label">Workout</span>
+                  <span class="mood__count">142 playlists</span>
+                </span>
+              </a>
+            </div>
+          </section>
+
+          <!-- ============ PLAYLIST CARDS ============ -->
+          <section id="playlists" aria-label="Curated playlists">
+            <div class="section__head">
+              <h2 class="section__title">Curated <span>Playlists</span></h2>
+              <a href="#playlists" class="section__link">More →</a>
+            </div>
+            <div class="playlist-cards">
+              <article class="pcard">
+                <img src="https://images.pexels.com/photos/5193526/pexels-photo-5193526.jpeg?auto=compress&cs=tinysrgb&h=500&w=700" alt="Festival crowd under vibrant lights — Neon Nights playlist cover" />
+                <span class="pcard__scrim" aria-hidden="true"></span>
+                <span class="pcard__count">50 tracks</span>
+                <div class="pcard__body">
+                  <h3 class="pcard__name">Neon Nights</h3>
+                  <p class="pcard__meta">Synth anthems after dark · 3h 12m</p>
+                </div>
+              </article>
+              <article class="pcard">
+                <img src="https://images.pexels.com/photos/40623998/pexels-photo-40623998.jpeg?auto=compress&cs=tinysrgb&h=500&w=700" alt="Silhouetted performer on stage — Midnight Drive playlist cover" />
+                <span class="pcard__scrim" aria-hidden="true"></span>
+                <span class="pcard__count">42 tracks</span>
+                <div class="pcard__body">
+                  <h3 class="pcard__name">Midnight Drive</h3>
+                  <p class="pcard__meta">City lights &amp; chill waves · 2h 45m</p>
+                </div>
+              </article>
+              <article class="pcard">
+                <img src="https://images.pexels.com/photos/167514/pexels-photo-167514.jpeg?auto=compress&cs=tinysrgb&h=500&w=700" alt="Live band performance — Late Session playlist cover" />
+                <span class="pcard__scrim" aria-hidden="true"></span>
+                <span class="pcard__count">36 tracks</span>
+                <div class="pcard__body">
+                  <h3 class="pcard__name">Late Session</h3>
+                  <p class="pcard__meta">Unplugged &amp; intimate · 2h 05m</p>
+                </div>
+              </article>
+              <article class="pcard">
+                <img src="https://images.pexels.com/photos/9419398/pexels-photo-9419398.jpeg?auto=compress&cs=tinysrgb&h=500&w=700" alt="Dim-lit jazz duo — Velvet Hours playlist cover" />
+                <span class="pcard__scrim" aria-hidden="true"></span>
+                <span class="pcard__count">28 tracks</span>
+                <div class="pcard__body">
+                  <h3 class="pcard__name">Velvet Hours</h3>
+                  <p class="pcard__meta">Smooth jazz &amp; soul · 1h 38m</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ============ FAVOURITES ============ -->
+          <section id="favourites" aria-label="Favourite songs">
+            <div class="section__head">
+              <h2 class="section__title">Your <span>Favourites</span></h2>
+              <a href="#favourites" class="section__link">Open collection →</a>
+            </div>
+            <div class="card-grid">
+              <article class="card">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/29716218/pexels-photo-29716218.png?auto=compress&cs=tinysrgb&h=480&w=480" alt="Midnight City album artwork" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">Midnight City</h3>
+                <p class="card__sub">M83 · 4:03</p>
+                <div class="card__foot">
+                  <button class="fav fav--on" type="button" aria-label="Midnight City is in your favourites">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <span class="card__dur">Loved</span>
+                </div>
+              </article>
+              <article class="card">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/40216578/pexels-photo-40216578.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="Blinding Lights album artwork" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">Blinding Lights</h3>
+                <p class="card__sub">The Weeknd · 3:20</p>
+                <div class="card__foot">
+                  <button class="fav fav--on" type="button" aria-label="Blinding Lights is in your favourites">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <span class="card__dur">Loved</span>
+                </div>
+              </article>
+              <article class="card">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/29506609/pexels-photo-29506609.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="After Dark album artwork" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">After Dark</h3>
+                <p class="card__sub">Mr.Kitty · 4:34</p>
+                <div class="card__foot">
+                  <button class="fav fav--on" type="button" aria-label="After Dark is in your favourites">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <span class="card__dur">Loved</span>
+                </div>
+              </article>
+              <article class="card">
+                <div class="card__art-wrap">
+                  <img class="card__art" src="https://images.pexels.com/photos/8108654/pexels-photo-8108654.jpeg?auto=compress&cs=tinysrgb&h=480&w=480" alt="Starboy album artwork" />
+                  <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </div>
+                <h3 class="card__name">Starboy</h3>
+                <p class="card__sub">The Weeknd · 3:50</p>
+                <div class="card__foot">
+                  <button class="fav" type="button" aria-label="Add Starboy to your favourites">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <span class="card__dur">Add</span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ============ ARTIST SPOTLIGHT ============ -->
+          <section id="spotlight" aria-label="Artist spotlight">
+            <div class="section__head">
+              <h2 class="section__title">Artist <span>Spotlight</span></h2>
+              <a href="#spotlight" class="section__link">All artists →</a>
+            </div>
+            <div class="playlist-cards">
+              <article class="pcard">
+                <img src="https://images.pexels.com/photos/7611743/pexels-photo-7611743.jpeg?auto=compress&cs=tinysrgb&h=500&w=700" alt="M83 performing with a vintage microphone in low light" />
+                <span class="pcard__scrim" aria-hidden="true"></span>
+                <span class="pcard__count">2.4M monthly</span>
+                <div class="pcard__body">
+                  <h3 class="pcard__name">M83</h3>
+                  <p class="pcard__meta">Popular: Midnight City, Wait · Album: Hurry Up, We're Dreaming</p>
+                </div>
+              </article>
+              <article class="pcard">
+                <img src="https://images.pexels.com/photos/14060074/pexels-photo-14060074.jpeg?auto=compress&cs=tinysrgb&h=500&w=700" alt="The Weeknd in a black and white portrait with headphones" />
+                <span class="pcard__scrim" aria-hidden="true"></span>
+                <span class="pcard__count">18.7M monthly</span>
+                <div class="pcard__body">
+                  <h3 class="pcard__name">The Weeknd</h3>
+                  <p class="pcard__meta">Popular: Blinding Lights, Starboy · Album: After Hours</p>
+                </div>
+              </article>
+              <article class="pcard">
+                <img src="https://images.pexels.com/photos/35616629/pexels-photo-35616629.jpeg?auto=compress&cs=tinysrgb&h=500&w=700" alt="Mr.Kitty silhouetted on stage with a guitar" />
+                <span class="pcard__scrim" aria-hidden="true"></span>
+                <span class="pcard__count">1.9M monthly</span>
+                <div class="pcard__body">
+                  <h3 class="pcard__name">Mr.Kitty</h3>
+                  <p class="pcard__meta">Popular: After Dark, Insects · Album: Time</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ============ LYRICS ============ -->
+          <section id="lyrics" class="lyrics" aria-label="Lyrics for Midnight City">
+            <div class="lyrics__cover-wrap">
+              <img class="lyrics__cover" src="https://images.pexels.com/photos/29716218/pexels-photo-29716218.png?auto=compress&cs=tinysrgb&h=600&w=600" alt="Midnight City album artwork — blue light sculpture" />
+              <div class="lyrics__now">
+                <h3 class="lyrics__now-name">Midnight City</h3>
+                <p class="lyrics__now-artist">M83 · Hurry Up, We're Dreaming</p>
+              </div>
+            </div>
+            <div class="lyrics__panel">
+              <div class="section__head">
+                <h2 class="section__title">Live <span>Lyrics</span></h2>
+                <span class="badge-new">SYNCED</span>
+              </div>
+              <div class="lyrics__lines" role="list">
+                <p class="lyrics__line" role="listitem">I was bored to death, so I started a band</p>
+                <p class="lyrics__line" role="listitem">Searched for a way to make a stand</p>
+                <p class="lyrics__line lyrics__line--active" role="listitem" aria-current="true">Look at the stars, look at the lights</p>
+                <p class="lyrics__line" role="listitem">Waiting for the city to come alive</p>
+                <p class="lyrics__line" role="listitem">There's a humming in the restless summer air</p>
+                <p class="lyrics__line" role="listitem">We are a blazing, sequined mirror ball</p>
+                <p class="lyrics__line" role="listitem">My wagon, my wagon rolls over</p>
+                <p class="lyrics__line" role="listitem">In the city of a hundred fires</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ VISUALIZER ============ -->
+          <section class="viz-wrap" aria-label="Music visualizer animation">
+            <div class="viz" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i>
+            </div>
+            <p class="viz-caption">Now transmitting · Midnight City — M83</p>
+          </section>
+
+          <!-- ============ TECH PICTIONARY CHALLENGE ============ -->
+          <section class="pictionary" id="pictionary" aria-label="Tech Pictionary Challenge">
+            <div>
+              <h2 class="pictionary__title">TECH <span>PICTIONARY</span> CHALLENGE</h2>
+              <p class="pictionary__text">
+                A mystery detail belongs here. This dedicated placeholder stands ready for the
+                missing information that will be provided during the challenge — no content has
+                been invented in its place.
+              </p>
+            </div>
+            <div class="pictionary__placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              <span class="pictionary__slot-label">Reserved slot</span>
+              <span class="pictionary__slot">Detail to be provided…</span>
+            </div>
+          </section>
+
+          <!-- ============ CUSTOMER SUPPORT ============ -->
+          <section class="support" id="support" aria-label="Customer support">
+            <div class="section__head">
+              <h2 class="section__title">Customer <span>Support</span></h2>
+              <a href="#support" class="section__link">Help centre →</a>
+            </div>
+            <div class="support__grid">
+              <article class="support__card">
+                <span class="support__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </span>
+                <h3 class="support__title">Live Chat</h3>
+                <p class="support__text">Chat with our care team in real time, around the clock — average reply under two minutes.</p>
+                <a href="#support" class="support__link">Start a chat →</a>
+              </article>
+
+              <article class="support__card support__card--accent">
+                <span class="support__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </span>
+                <h3 class="support__title">Email Us</h3>
+                <p class="support__text">Send us the details and we'll respond within 24 hours, usually much sooner.</p>
+                <a href="mailto:support@noirmusic.example" class="support__link">support@noirmusic.example</a>
+              </article>
+
+              <article class="support__card">
+                <span class="support__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </span>
+                <h3 class="support__title">Help Centre</h3>
+                <p class="support__text">Browse guides on billing, offline listening, audio quality and managing your account.</p>
+                <a href="#support" class="support__link">Browse articles →</a>
+              </article>
+
+              <article class="support__card">
+                <span class="support__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <h3 class="support__title">Priority Line</h3>
+                <p class="support__text">Premium members reach a dedicated phone line, Monday to Sunday, 8am–midnight.</p>
+                <a href="#support" class="support__link">View number →</a>
+              </article>
+            </div>
+          </section>
+        </main>
+
+        <!-- ============ MAIN PLAYER ============ -->
+        <section class="player" id="player" aria-label="Music player — visual demonstration only">
+          <div class="player__track">
+            <img class="player__art" src="https://images.pexels.com/photos/29716218/pexels-photo-29716218.png?auto=compress&cs=tinysrgb&h=160&w=160" alt="Midnight City album artwork" />
+            <div style="min-width:0;">
+              <h3 class="player__name">Midnight City</h3>
+              <p class="player__artist">M83</p>
+            </div>
+            <button class="fav fav--on" type="button" aria-label="Midnight City is in your favourites" style="margin-left:auto;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+
+          <div class="player__center">
+            <div class="player__controls">
+              <button class="ctl ctl--on" type="button" aria-label="Shuffle (visual control only)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+              </button>
+              <button class="ctl" type="button" aria-label="Previous track (visual control only)">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 20L9 12l10-8v16zM7 4h-2v16h2z"/></svg>
+              </button>
+              <button class="ctl ctl--play" type="button" aria-label="Play or pause (visual control only)">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+              <button class="ctl" type="button" aria-label="Next track (visual control only)">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4l10 8-10 8V4zM17 4h2v16h-2z"/></svg>
+              </button>
+              <button class="ctl ctl--on" type="button" aria-label="Repeat (visual control only)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              </button>
+            </div>
+            <div class="progress">
+              <time>1:32</time>
+              <div class="bar" role="progressbar" aria-label="Track progress" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100"></div>
+              <time>4:03</time>
+            </div>
+          </div>
+
+          <div class="player__right">
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <div class="volume">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <div class="bar" role="slider" aria-label="Volume" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ FOOTER ============ -->
+        <footer class="footer" id="footer">
+          <div class="footer__grid">
+            <div class="footer__brand">
+              <a href="#top" class="logo" aria-label="NOIR MUSIC home">
+                <span class="logo__mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                </span>
+                <span class="logo__name">NOIR<span>MUSIC</span></span>
+              </a>
+              <p>Feel every frequency. A premium listening experience crafted for the hours after midnight.</p>
+              <div class="socials">
+                <a href="#footer" aria-label="NOIR MUSIC on X">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2.1h3.7l-8.1 9.3L24 22.9h-7.5l-5.9-7.7-6.7 7.7H.2l8.7-9.9L0 2.1h7.7l5.3 7 6-7z"/></svg>
+                </a>
+                <a href="#footer" aria-label="NOIR MUSIC on Instagram">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+                <a href="#footer" aria-label="NOIR MUSIC on YouTube">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2C5.12 19.5 12 19.5 12 19.5s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.29 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <nav aria-label="Company links">
+              <h4 class="footer__heading">Company</h4>
+              <div class="footer__links">
+                <a href="#footer">About</a>
+                <a href="#footer">Careers</a>
+                <a href="#footer">Press</a>
+                <a href="#footer">Investors</a>
+              </div>
+            </nav>
+
+            <nav aria-label="Community links">
+              <h4 class="footer__heading">Community</h4>
+              <div class="footer__links">
+                <a href="#footer">Artists</a>
+                <a href="#footer">Developers</a>
+                <a href="#support">Support</a>
+                <a href="#footer">Blog</a>
+              </div>
+            </nav>
+
+            <nav aria-label="Legal links">
+              <h4 class="footer__heading">Legal</h4>
+              <div class="footer__links">
+                <a href="#footer">Terms</a>
+                <a href="#footer">Privacy</a>
+                <a href="#footer">Cookies</a>
+                <a href="#footer">Licenses</a>
+              </div>
+            </nav>
+          </div>
+
+          <div class="footer__contact">
+            <span class="footer__contact-label">Need a hand?</span>
+            <a href="mailto:support@noirmusic.example" class="footer__email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              support@noirmusic.example
+            </a>
+            <span class="footer__contact-note">Replies within 24 hours, every day of the week.</span>
+          </div>
+
+          <div class="footer__bottom">
+            <span>© 2026 NOIR MUSIC. A visual demonstration — playback, search and accounts are illustrative only.</span>
+            <span>Crafted with pure HTML &amp; CSS.</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>
